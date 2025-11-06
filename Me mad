@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Institute of Madness — Enter at Your Own Risk</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #121212;
+      --accent: #ff3131;
+      --text: #f1f1f1;
+      --muted: #888;
+      --radius: 0px;
+      font-family: 'Roboto Mono', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #111 0%, #000 100%);
+      color: var(--text);
+      text-shadow: 0 0 4px rgba(255, 49, 49, 0.3);
+    }
+    header {
+      background: linear-gradient(90deg, #600, #000);
+      color: white;
+      padding: 18px 24px;
+      border-bottom: 2px solid var(--accent);
+      animation: flicker 2s infinite alternate;
+    }
+    @keyframes flicker {
+      0%, 18%, 22%, 25%, 53%, 57%, 100% {opacity: 1;}
+      20%, 24%, 55% {opacity: 0.3;}
+    }
+    .container {max-width:1100px;margin:24px auto;padding:0 20px}
+    .logo .mark {
+      width: 60px; height: 60px;
+      background: var(--accent);
+      display: flex; align-items:center; justify-content:center;
+      font-weight: 800; font-size: 22px; color:#000;
+    }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-left: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    nav a:hover {
+      text-shadow: 0 0 6px var(--accent);
+    }
+    .hero {
+      margin-top: 40px;
+      text-align: center;
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 34px;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #222;
+      padding: 18px;
+      margin-top: 18px;
+      transition: 0.2s;
+    }
+    .card:hover {
+      border-color: var(--accent);
+      transform: scale(1.02);
+    }
+    footer {
+      margin-top: 40px;
+      padding: 16px 0;
+      text-align: center;
+      border-top: 1px solid #222;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .glitch {
+      position: relative;
+      display: inline-block;
+      animation: glitch 1s infinite;
+    }
+    @keyframes glitch {
+      0% { text-shadow: 2px 0 red, -2px 0 blue; }
+      20% { text-shadow: -2px 0 red, 2px 0 blue; }
+      40% { text-shadow: 2px 2px red, -2px -2px blue; }
+      60% { text-shadow: -2px -2px red, 2px 2px blue; }
+      100% { text-shadow: 2px 0 red, -2px 0 blue; }
+    }
+    button {
+      background: var(--accent);
+      color: black;
+      font-weight: bold;
+      border: none;
+      padding: 10px 18px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #ff5555;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between">
+      <div class="logo" style="display:flex;align-items:center;gap:12px">
+        <div class="mark">IM</div>
+        <div>
+          <div style="font-weight:800;font-size:18px">The Institute of Madness</div>
+          <div style="font-size:13px;opacity:0.9">Where sanity ends and creation begins</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#labs">Labs</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="glitch">I Am Not Fluffy.</h1>
+      <p class="lead">They called me soft. They called me gentle. But they didn’t see the circuits burning beneath the calm. Welcome to my laboratory — where chaos is the curriculum.</p>
+    </section>
+
+    <div class="card">
+      <h2>⚡ Recent Experiments</h2>
+      <p>1. Replaced coffee with raw voltage. Productive? Maybe.<br>
+      2. Built a sentient toaster. It screams when unplugged.<br>
+      3. Removed all fluff from existence. Mission accomplished.</p>
+    </div>
+
+    <div class="card">
+      <h2>🔥 The Institute Motto</h2>
+      <p>“Madness is merely misunderstood intelligence.”</p>
+    </div>
+
+    <div class="card" id="contact">
+      <h2>📡 Contact the Mad Principal</h2>
+      <p>Send a message if you dare. Replies may be in binary.</p>
+      <form onsubmit="event.preventDefault();alert('Message intercepted by The Institute.');">
+        <input required placeholder="Your name" style="width:100%;margin-bottom:8px;padding:10px;border:1px solid #333;background:#000;color:white">
+        <textarea required placeholder="Your message" style="width:100%;height:100px;padding:10px;border:1px solid #333;background:#000;color:white"></textarea>
+        <div style="margin-top:8px">
+          <button type="submit">Transmit</button>
+        </div>
+      </form>
+    </div>
+
+    <footer>© The Institute of Madness — No fluff allowed</footer>
+  </main>
+</body>
+</html>
